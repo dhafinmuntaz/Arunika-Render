@@ -1,5 +1,5 @@
-const RELEASE_REPO = "yourname/arunika-render-releases";
-const RELEASE_TAG = "v0.2.0-alpha";
+const RELEASE_REPO = "dhafinmuntaz/Arunika-Render";
+const RELEASE_TAG = "ArunikaRender";
 const INSTALLER_ASSET = "ArunikaRender-Setup-0.2.0-alpha.exe";
 const INSTALLER_SHA256 = "11640b5f08114d01201e04b4d88039dfd6509eff8305764191ab086673f6c7e4";
 const EXTENSION_INSTALLER_ASSET = "ArunikaLiveSync-SketchUp-Setup-0.2.0-alpha.exe";

@@ -4,20 +4,20 @@
 
 **Arunika Render** pairs with **SketchUp 2020 to latest** on Windows for real-time PBR look development, physical sunlight and sky studies, interior fixtures, live section planes, and `$0` AI lighting and material direction.
 
-- **Release Page:** https://yourname.github.io/arunika-render-releases/
-- **Releases & Installers:** https://github.com/yourname/arunika-render-releases/releases/tag/v0.2.0-alpha
+- **Release Page:** https://dhafinmuntaz.github.io/Arunika-Render/
+- **Releases & Installers:** https://github.com/dhafinmuntaz/Arunika-Render/releases/tag/ArunikaRender
 
 ---
 
 ## Downloads (`v0.2.0-alpha`)
 
-Download the installers directly from the [GitHub Releases page](https://github.com/yourname/arunika-render-releases/releases/tag/v0.2.0-alpha):
+Download the installers directly from the [GitHub Releases page](https://github.com/dhafinmuntaz/Arunika-Render/releases/tag/ArunikaRender):
 
 | Package | Size | Purpose |
 | --- | --- | --- |
-| `ArunikaRender-Setup-0.2.0-alpha.exe` | 68.4 MB | Full Windows desktop render studio installer |
-| `ArunikaLiveSync-SketchUp-Setup-0.2.0-alpha.exe` | 121.6 KB | Standalone SketchUp extension installer (auto-detects SketchUp 2020 to latest) |
-| `ArunikaLiveSync.rbz` | 40.6 KB | Manual SketchUp plugin package for Extension Manager |
+| [`ArunikaRender-Setup-0.2.0-alpha.exe`](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/ArunikaRender/ArunikaRender-Setup-0.2.0-alpha.exe) | 68.4 MB | Full Windows desktop render studio installer |
+| [`ArunikaLiveSync-SketchUp-Setup-0.2.0-alpha.exe`](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/ArunikaRender/ArunikaLiveSync-SketchUp-Setup-0.2.0-alpha.exe) | 121.6 KB | Standalone SketchUp extension installer (auto-detects SketchUp 2020 to latest) |
+| [`ArunikaLiveSync.rbz`](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/ArunikaRender/ArunikaLiveSync.rbz) | 40.6 KB | Manual SketchUp plugin package for Extension Manager |
 
 ### Verify SHA-256 Checksums
 
