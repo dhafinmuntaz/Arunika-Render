@@ -1,2 +1,2 @@
 # Arunika-Render
-Live Render for Sketchup and 3d Files
+Live Render for Sketchup and 3D Files
