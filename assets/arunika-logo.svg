@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
+  <!-- 1. Left stem (deep forest green) -->
+  <polygon points="14,26 30,17 30,84 14,94" fill="#447C15" />
+  <!-- 2. Inner cream/white bevel facet -->
+  <polygon points="22,56 42,44 42,76 22,88" fill="#F2F6EA" />
+  <!-- 3. Top isometric roof (medium olive green) -->
+  <polygon points="14,26 48,7 56,12 24,31" fill="#6EB01C" />
+  <polygon points="48,7 83,27 68,36 38,18" fill="#7EC420" />
+  <!-- 4. Overlapping front ribbon (bright lime) -->
+  <polygon points="14,44 48,25 56,30 24,49" fill="#9AE01D" />
+  <polygon points="48,25 83,45 68,54 38,36" fill="#A6E61E" />
+  <polygon points="68,36 83,45 48,65 34,56" fill="#96DC1B" />
+  <!-- 5. Diagonal R leg (chartreuse) -->
+  <polygon points="37,58 54,58 84,85 64,85" fill="#B0EB1E" />
+</svg>
