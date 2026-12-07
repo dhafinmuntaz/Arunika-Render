@@ -1,9 +1,9 @@
 const RELEASE_REPO = "dhafinmuntaz/Arunika-Render";
 const RELEASE_TAG = "v0.3.0-alpha";
 const INSTALLER_ASSET = "ArunikaRender-Setup-0.3.0-alpha.exe";
-const INSTALLER_SHA256 = "cac17fc86af01456805e4d1ac101cb11ac8467e3c85b5508b3b985871a1b1eb8";
+const INSTALLER_SHA256 = "3b2a9e4531b52e6d71b8c1d5cc255195745b813a496010f0c00d0a54efabf68c";
 const EXTENSION_INSTALLER_ASSET = "ArunikaLiveSync-SketchUp-Setup-0.3.0-alpha.exe";
-const EXTENSION_INSTALLER_SHA256 = "ca8d33b118888bde19defccc2f3fde0a21f16ada1572afe8af3bb12f8a9203be";
+const EXTENSION_INSTALLER_SHA256 = "8b11df80156204c69572e38ed517fb7997238c83fada280819b9e88f8caea262";
 const EXTENSION_ASSET = "ArunikaLiveSync.rbz";
 const EXTENSION_SHA256 = "58ac16395991797e7f076fa60207abaa3f211f2c2f107bf4fe670b9abc08f045";
 

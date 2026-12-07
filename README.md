@@ -1,7 +1,8 @@
-# Arunika Render — Live Architectural Rendering for SketchUp
+# Arunika Render — Free Render for All (MIT License)
 
 ![Arunika Render Studio](media/demo_ai_prompt_poster_1080p.webp)
 
+**Free Render for All — MIT License ($0 Forever for students, freelancers, and commercial studios).**
 **Arunika Render** pairs with **SketchUp 2020 to latest** on Windows for real-time PBR look development, physical sunlight and sky studies, interior fixtures, live section planes, and `$0` AI lighting and material direction.
 
 - **Release Page:** https://dhafinmuntaz.github.io/Arunika-Render/
@@ -21,10 +22,12 @@ Download the installers directly from the [GitHub Releases page](https://github.
 
 ### What's New in `v0.3.0-alpha`
 
-- **Official Windows App & Installer Icons:** Arunika now displays its brand icon on the Windows taskbar, desktop shortcut, Start Menu, and installers.
-- **Faster Large-Model Live Sync:** Upgraded memory caching and shared SketchUp component instancing prevent GPU crashes on heavy scenes, and Arunika automatically closes when host SketchUp exits.
-- **Clean 2D SketchUp Lights & Dedicated Tag:** Light proxies in SketchUp are clean flat 2D symbols placed on the **`Arunika Lights`** tag, paired with properly sized toolbar icons, shared component editing, multi-select & `Ctrl+G` grouping, and default **Shadows Off / Light Only Off**.
-- **Responsive Interface & Controls Guide:** Drag or resize the borderless window smoothly, work cleanly in narrow or portrait layouts with scrolling marquee text for long names, press `F1` anytime for the startup **Controls & Shortcuts** guide, and get cleaner **Ultra** renders.
+- **Free Render for All (MIT License):** $0 forever with no seat fees, watermarks, or usage restrictions for students, freelancers, and commercial studios.
+- **Clean Clipping-Free SketchUp Surfaces:** Eliminated z-fighting and texture clipping on coplanar and thin two-sided SketchUp faces across still renders, live viewport, and orbit videos.
+- **Brush Undo/Redo & Prop Deletion:** Undo (`Ctrl+Z`) and redo painted brush strokes, scatter batches, and select/`Del` props directly in the viewport.
+- **Orbit Around Clicked Point:** Left-click dragging smoothly orbits around the exact surface point under your cursor without sudden camera jumps.
+- **Calibrated Medium / High / Ultra Render Tiers:** Upgraded anti-aliasing, Gaussian shadow filtering, 6-mip Bloom, and Studio Path Tracer exposure balance so every render tier matches or exceeds viewport quality.
+- **Camera-Locked Viewport AI Director & Built-In Auto-Updater:** Keeps your exact framing locked while placing lights and entourage directly on visible viewport surfaces, plus automatic GitHub update checks (`Help > Check for Updates...`).
 
 ### Verify SHA-256 Checksums
 
@@ -38,8 +41,8 @@ Get-FileHash .\ArunikaLiveSync.rbz -Algorithm SHA256
 
 | File | SHA-256 |
 | --- | --- |
-| `ArunikaRender-Setup-0.3.0-alpha.exe` | `cac17fc86af01456805e4d1ac101cb11ac8467e3c85b5508b3b985871a1b1eb8` |
-| `ArunikaLiveSync-SketchUp-Setup-0.3.0-alpha.exe` | `ca8d33b118888bde19defccc2f3fde0a21f16ada1572afe8af3bb12f8a9203be` |
+| `ArunikaRender-Setup-0.3.0-alpha.exe` | `3b2a9e4531b52e6d71b8c1d5cc255195745b813a496010f0c00d0a54efabf68c` |
+| `ArunikaLiveSync-SketchUp-Setup-0.3.0-alpha.exe` | `8b11df80156204c69572e38ed517fb7997238c83fada280819b9e88f8caea262` |
 | `ArunikaLiveSync.rbz` | `58ac16395991797e7f076fa60207abaa3f211f2c2f107bf4fe670b9abc08f045` |
 
 ---
