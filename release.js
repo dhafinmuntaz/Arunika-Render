@@ -1,11 +1,11 @@
 const RELEASE_REPO = "dhafinmuntaz/Arunika-Render";
-const RELEASE_TAG = "ArunikaRender";
-const INSTALLER_ASSET = "ArunikaRender-Setup-0.2.0-alpha.exe";
-const INSTALLER_SHA256 = "11640b5f08114d01201e04b4d88039dfd6509eff8305764191ab086673f6c7e4";
-const EXTENSION_INSTALLER_ASSET = "ArunikaLiveSync-SketchUp-Setup-0.2.0-alpha.exe";
-const EXTENSION_INSTALLER_SHA256 = "354162f962977f7e191a98e20f18f171d5875e05681e97243c933e0a3c3670d7";
+const RELEASE_TAG = "v0.3.0-alpha";
+const INSTALLER_ASSET = "ArunikaRender-Setup-0.3.0-alpha.exe";
+const INSTALLER_SHA256 = "cac17fc86af01456805e4d1ac101cb11ac8467e3c85b5508b3b985871a1b1eb8";
+const EXTENSION_INSTALLER_ASSET = "ArunikaLiveSync-SketchUp-Setup-0.3.0-alpha.exe";
+const EXTENSION_INSTALLER_SHA256 = "ca8d33b118888bde19defccc2f3fde0a21f16ada1572afe8af3bb12f8a9203be";
 const EXTENSION_ASSET = "ArunikaLiveSync.rbz";
-const EXTENSION_SHA256 = "32c8f8f53b7bd1a05267efae097f80754c7a6653410ac1ffc6a2030ab4ae7f94";
+const EXTENSION_SHA256 = "58ac16395991797e7f076fa60207abaa3f211f2c2f107bf4fe670b9abc08f045";
 
 const releaseBtn = document.getElementById("installer-release-link");
 const extensionInstallerBtn = document.getElementById("extension-installer-link");
