@@ -3,26 +3,26 @@
 **Free Real-Time Architectural Rendering for SketchUp — MIT Licensed ($0 Forever)**
 
 Live Showcase: <https://dhafinmuntaz.github.io/Arunika-Render/>  
-Latest Release: **v0.3.2-alpha** (SketchUp Live Sync **v1.3.0**)
+Latest Release: **v0.4.0-alpha** (SketchUp Live Sync **v1.3.0**)
 
 ---
 
-## Downloads (`v0.3.2-alpha`)
+## Downloads (`v0.4.0-alpha`)
 
 | Package | Purpose | Size | Download |
 | --- | --- | --- | --- |
-| **Arunika Studio Installer** | Full Windows 10/11 studio app (`arunika-viewer.exe`, GPU/CPU Path Tracer + OIDN denoiser, assets & bundled Live Sync) | 69.1 MB | [ArunikaRender-Setup-0.3.2-alpha.exe](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.3.2-alpha/ArunikaRender-Setup-0.3.2-alpha.exe) |
-| **SketchUp Live Sync Installer** | Auto-detects installed SketchUp 2020 to latest and installs/updates the extension + native C/Rust bridge | 381.4 KB | [ArunikaLiveSync-SketchUp-Setup-0.3.2-alpha.exe](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.3.2-alpha/ArunikaLiveSync-SketchUp-Setup-0.3.2-alpha.exe) |
-| **Manual SketchUp Plugin** | Install directly inside SketchUp via *Extensions → Extension Manager* | 197.0 KB | [ArunikaLiveSync.rbz](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.3.2-alpha/ArunikaLiveSync.rbz) |
+| **Arunika Studio Installer** | Full Windows 10/11 studio app (`arunika-viewer.exe`, GPU SAH Path Tracer + OIDN 2.x denoiser, assets & bundled Live Sync) | 69.1 MB | [ArunikaRender-Setup-0.4.0-alpha.exe](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Setup-0.4.0-alpha.exe) |
+| **SketchUp Live Sync Installer** | Auto-detects installed SketchUp 2020 to latest and installs/updates the extension + native C/Rust bridge | 381.4 KB | [ArunikaLiveSync-SketchUp-Setup-0.4.0-alpha.exe](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaLiveSync-SketchUp-Setup-0.4.0-alpha.exe) |
+| **Manual SketchUp Plugin** | Install directly inside SketchUp via *Extensions → Extension Manager* | 197.0 KB | [ArunikaLiveSync.rbz](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaLiveSync.rbz) |
 
 ---
 
-## What's New in v0.3.2-alpha (Ext 1.3.0)
+## What's New in v0.4.0-alpha (Ext 1.3.0)
 
-- **GPU Compute Path Tracer (`wgpu`) + Material Parity:** Offline Studio Path Tracer now runs natively on your GPU via `wgpu` compute shaders (GeoSky LUT, HDRI CDF importance sampling, RIS multi-light, IES profiles, tinted glass Beer-Lambert, GGX + clearcoat, DOF, orthographic mode, section cuts, and adaptive Welford sampling) with seamless CPU fallback (`ARUNIKA_PT_BACKEND=cpu` or beveled edges).
-- **Native Rust/C SketchUp Live Sync Bridge (`Ext 1.3.0`):** Bundled `arunika_skp_bridge.dll` loads directly inside SketchUp 2020–2027 to tessellate components and stream `AKM1` binary frames without Ruby array allocations, paired with zero-clone `Arc` UV sharing and background PBR texture workers—keeping automatic pure-Ruby fallback if unavailable.
-- **Auto-PBR Material Maps & 1024 px Architectural Presets:** Generate Scharr Normals, PBR Roughness, multi-radius Cavity AO, and Depth from Base Color with 1 click (**Auto-PBR from Base** / **Auto-PBR All**), plus 4 new 1024 px templates (*Brushed Steel*, *Frosted Glass*, *Linen Fabric*, *Calm Water*). Auto-PBR source maps stay CPU-only (zero duplicate GPU VRAM), run on background worker threads, and preserve matte Balanced SSR performance.
-- **SketchUp Scene Tabs → 1-Click Batch Render Queue:** Scrollable Scene Tabs in the viewport + multi-scene checkboxes (**Batch All / Render All**) with per-scene sun direction, hidden tag/layer states, orthographic height, and PNG/JPG/EXR export.
+- **Lean & Instant Real-Time Architecture:** Stripped legacy entourage bloat and terrain hills, eliminated idle redraw churn with on-demand event rendering (`reactive_low_power`), and upgraded mouse picking, brush placement, and auto-focus rays to a 12-bin **BVH** (`mesh_bvh`) for crisp, zero-lag responsiveness.
+- **Physically Calibrated Daylight, Interior Lights & AgX Punchy Look:** Unified `EV100` sky, sun, emissive nits, and interior artificial light luminance with realistic inverse-square falloff and **AgX Punchy** tone mapping so indoor/outdoor ratios feel natural without manual slider fighting.
+- **Zero-Noise GGX Reflections & Complete PBR Map Pipeline:** Replaced unprefiltered cubemap specular reflections with 6-mip **GGX PMREM** spherical-harmonics IBL, tuned Balanced/Quality SSR to remove dotted noise on rough surfaces, aligned OpenGL tangent handedness (`+Y`/`-dP/dv`), and added non-destructive Normal strength (`0–2`), DX Flip-Y, Invert Roughness, Invert Depth, and 20×20 Inspector map thumbnails.
+- **D5-Class GPU Compute Path Tracer + OIDN 2.x Aux Prefiltering:** Upgraded `studio_pt.wgsl` + `studio.rs` with a **12-bin SAH BVH**, **GeoSky CDF** + unbiased **Window Portal MIS**, distortion-free **thin-walled architectural glass**, indirect firefly clamping, **4 SPP/dispatch** GPU batching, persistent BVH + VRAM scene caching for instant camera orbits, and **OIDN 2.x auxiliary prefiltering** (`clean_aux(true)` with `High`/`Balanced` quality tiers).
 
 ---
 
@@ -30,14 +30,14 @@ Latest Release: **v0.3.2-alpha** (SketchUp Live Sync **v1.3.0**)
 
 | File | SHA-256 |
 | --- | --- |
-| `ArunikaRender-Setup-0.3.2-alpha.exe` | `305d37e7b9bbe489179252bdf16da709f280821f1bb4e3d9cd7a5fd716338445` |
-| `ArunikaLiveSync-SketchUp-Setup-0.3.2-alpha.exe` | `6f6bb866a952b3695b4cd3e3c8b8b76a124661dcc426354fb894ea64219380f0` |
-| `ArunikaLiveSync.rbz` | `09671acd339ebcceb64f3b8cf31154a0c874660d0ab828d14b0d73946b0e9fb9` |
+| `ArunikaRender-Setup-0.4.0-alpha.exe` | `7aefdd050cc1f863438abd9c452a108e8909903e35a3b5a19ddb5b38e2e5c4ff` |
+| `ArunikaLiveSync-SketchUp-Setup-0.4.0-alpha.exe` | `c3ea15c862db42a26445cd253f76c3bbcd8572c9013301f540bbc966ad0b30c2` |
+| `ArunikaLiveSync.rbz` | `8a44fb7afa618ad2de6378092d92ed2d1c6acf5ed2d7962a126476c1bdc72076` |
 
 ---
 
 ## Quick Start
 
-1. Run **`ArunikaRender-Setup-0.3.2-alpha.exe`** to install Arunika Studio.
-2. Run **`ArunikaLiveSync-SketchUp-Setup-0.3.2-alpha.exe`** (or install **`ArunikaLiveSync.rbz`** via SketchUp Extension Manager).
+1. Run **`ArunikaRender-Setup-0.4.0-alpha.exe`** to install Arunika Studio.
+2. Run **`ArunikaLiveSync-SketchUp-Setup-0.4.0-alpha.exe`** (or install **`ArunikaLiveSync.rbz`** via SketchUp Extension Manager).
 3. Open your model in SketchUp → click **Extensions → Arunika Live Sync** (or the toolbar icon) and render live with **Live Sync**, **GPU Path Tracer**, **Auto-PBR**, **AI Director**, and **Batch Scene Queue**.
