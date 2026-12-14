@@ -385,7 +385,7 @@ html[data-buttons="pill"] .btn--secondary:hover {
           <article class="card card--row span-6">
             <span class="step-num">01</span>
             <h3>Install and start LiveSync</h3>
-            <p>Run the unified Studio installer (with the optional SketchUp 2020+ Live Sync extension included), or add ArunikaLiveSync.rbz manually.</p>
+            <p>Run the all-in-one Windows Studio installer — it installs Arunika Studio and optionally adds the SketchUp 2020+ Live Sync extension in one step.</p>
             <div class="panel">
               <div class="stage" data-ui-still>
                 <div class="at-rise fit" style="--fit-max:330px;--ax:max(16px, 50% - 165px);--ay:max(12px, 50% - 76px);--ay-sm:12px">
@@ -498,51 +498,49 @@ html[data-buttons="pill"] .btn--secondary:hover {
         <div class="span-5 stack-5">
           <div class="section-head">
             <h2 id="download-h">Install Arunika Render on Windows</h2>
-            <p>Unified Windows studio setup (with an optional SketchUp 2020 to latest extension step inside the same installer), standalone SketchUp installer, and verified SHA-256 checksums.</p>
+            <p>One Windows setup wizard installs Arunika Studio and optionally adds the SketchUp 2020–latest Live Sync extension automatically.</p>
           </div>
           <ul class="rows rows--spec">
             <li><span class="rows__name">Release</span><span class="rows__value">v0.4.0-alpha · GitHub Auto-Update</span></li>
             <li><span class="rows__name">License</span><span class="rows__value">MIT · Free for all ($0 forever)</span></li>
-            <li><span class="rows__name">Studio setup</span><span class="rows__value">Windows EXE · 69.2 MB (includes optional Extension)</span></li>
-            <li><span class="rows__name">SketchUp setup</span><span class="rows__value">Auto-detect EXE · 381.9 KB (2020–latest)</span></li>
-            <li><span class="rows__name">Manual plugin</span><span class="rows__value">LiveSync RBZ · 197.0 KB (Ext 1.3.0)</span></li>
+            <li><span class="rows__name">Windows setup</span><span class="rows__value">All-in-one EXE · 66.0 MB</span></li>
+            <li><span class="rows__name">SketchUp Live Sync</span><span class="rows__value">Included (SketchUp 2020–latest · Ext 1.3.0)</span></li>
           </ul>
           <div class="btn-row">
-            <a class="btn btn--primary" id="installer-release-link" href="https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Setup-0.4.0-alpha.exe" rel="noopener noreferrer">Get Studio installer</a>
-            <a class="btn btn--secondary" id="extension-installer-link" href="https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaLiveSync-SketchUp-Setup-0.4.0-alpha.exe" rel="noopener noreferrer">Get SketchUp installer</a>
+            <a class="btn btn--primary" id="installer-release-link" href="https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Setup-0.4.0-alpha.exe" rel="noopener noreferrer">Download Windows installer</a>
+            <button class="btn btn--secondary" type="button" id="copy-sha256">Copy SHA-256</button>
           </div>
-          <p class="setup-note setup-note-links"><a class="link" id="extension-rbz-link" href="https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaLiveSync.rbz" rel="noopener noreferrer">Download manual .rbz</a><button class="link" type="button" id="copy-sha256" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;">Copy SHA-256 checksums</button></p>
           <p class="setup-note" id="release-status" hidden></p>
         </div>
         <div class="panel panel--pad span-6 start-7">
           <div class="ui ui-files" data-ui="files" data-reading="Verifying {n} of {total}" data-ui-still>
-            <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>3 release packages verified</span></div>
+            <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>All-in-one installer verified</span></div>
             <ul class="ui-files__grid">
               <li class="ui-file is-done">
                 <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M12 8.5v7M9 12.5l3 3 3-3"/></svg></span>
                 <span class="ui-file__name">Studio Setup</span>
-                <span class="ui-file__kind">69.2 MB EXE</span>
+                <span class="ui-file__kind">66.0 MB EXE</span>
                 <span class="ui-file__bar"><i></i></span>
                 <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </li>
               <li class="ui-file is-done">
                 <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 7 4v8l-7 4-7-4V8z"/><path d="m5 8 7 4 7-4M12 12v8"/></svg></span>
-                <span class="ui-file__name">SketchUp Setup</span>
-                <span class="ui-file__kind">Auto 2020+ EXE</span>
+                <span class="ui-file__name">SketchUp Plugin</span>
+                <span class="ui-file__kind">Bundled 2020–latest</span>
                 <span class="ui-file__bar"><i></i></span>
                 <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </li>
               <li class="ui-file is-done">
                 <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8.5v3.5l2.5 1.5"/></svg></span>
-                <span class="ui-file__name">Manual RBZ</span>
-                <span class="ui-file__kind">197.0 KB RBZ</span>
+                <span class="ui-file__name">GPU Path Tracer</span>
+                <span class="ui-file__kind">SAH BVH + OIDN 2.x</span>
                 <span class="ui-file__bar"><i></i></span>
                 <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </li>
               <li class="ui-file is-done">
                 <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 18.5 6v5.2c0 4.2-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5.1-6.5-9.3V6z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></svg></span>
-                <span class="ui-file__name">SHA-256 Digests</span>
-                <span class="ui-file__kind">3 Files Verified</span>
+                <span class="ui-file__name">SHA-256 Digest</span>
+                <span class="ui-file__kind">Verified Checksum</span>
                 <span class="ui-file__bar"><i></i></span>
                 <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </li>
@@ -563,7 +561,7 @@ html[data-buttons="pill"] .btn--secondary:hover {
           <div class="faq">
             <div class="faq__item">
               <h3>How do I install the SketchUp extension?</h3>
-              <p>Keep "SketchUp Live Sync Extension" checked inside the main Arunika Render Studio installer to install both together, or use the standalone SketchUp setup EXE / ArunikaLiveSync.rbz via Extension Manager.</p>
+              <p>It is bundled inside the main Arunika Render Windows installer. Keep "SketchUp Live Sync Extension" checked during setup to install both Arunika Studio and the SketchUp 2020–latest plugin automatically.</p>
             </div>
             <div class="faq__item">
               <h3>Can I run AI Render Director without paid credits?</h3>
@@ -579,7 +577,7 @@ html[data-buttons="pill"] .btn--secondary:hover {
             </div>
             <div class="faq__item">
               <h3>How do I verify my downloaded files?</h3>
-              <p>Run Get-FileHash on the setup or RBZ file and match the SHA-256 checksums.</p>
+              <p>Run Get-FileHash on ArunikaRender-Setup-0.4.0-alpha.exe and match the SHA-256 checksum from the release description or the Copy SHA-256 button.</p>
             </div>
           </div>
         </div>
@@ -595,10 +593,10 @@ html[data-buttons="pill"] .btn--secondary:hover {
             <div class="ui-term__screen" data-term-screen>
               <div class="ui-term__track" data-term-track>
                 <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~</span><span class="ui-term__sig">&gt;</span><span class="ui-term__typed" data-term-cmd>Get-FileHash Setup.exe</span></div>
-                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>69.2 MB scanned</span></div>
+                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>66.0 MB scanned</span></div>
                 <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">Algorithm</span><span class="ui-term__n">SHA256</span><span class="ui-term__t">ok</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">Digest</span><span class="ui-term__n">b0a0f0da...b12bcae5</span><span class="ui-term__t">match</span></div>
-                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Verified</b><span class="ui-term__dim">69.2 MB clean</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">Digest</span><span class="ui-term__n">e50d601e...5be3a08e</span><span class="ui-term__t">match</span></div>
+                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Verified</b><span class="ui-term__dim">66.0 MB clean</span></div>
                 <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~</span><span class="ui-term__sig">&gt;</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
               </div>
             </div>
@@ -665,6 +663,6 @@ html[data-buttons="pill"] .btn--secondary:hover {
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
-<script type="module" src="release.js?v=0.4.0-r2"></script>
+<script type="module" src="release.js?v=0.4.0-r3"></script>
 </body>
 </html>

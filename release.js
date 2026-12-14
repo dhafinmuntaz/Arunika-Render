@@ -1,15 +1,9 @@
 const RELEASE_REPO = "dhafinmuntaz/Arunika-Render";
 const RELEASE_TAG = "v0.4.0-alpha";
 const INSTALLER_ASSET = "ArunikaRender-Setup-0.4.0-alpha.exe";
-const INSTALLER_SHA256 = "b0a0f0daea51056ea080ee044012e23859de44d34c04f7b37fbcddceb12bcae5";
-const EXTENSION_INSTALLER_ASSET = "ArunikaLiveSync-SketchUp-Setup-0.4.0-alpha.exe";
-const EXTENSION_INSTALLER_SHA256 = "e8883427eb8edcc65cdd749575cc5333d71021f4bb5b15196a5d5875f63cc4d3";
-const EXTENSION_ASSET = "ArunikaLiveSync.rbz";
-const EXTENSION_SHA256 = "45ac0d8c8e162957ee6e52a2192c53944754b8aa1f834f3579727670e157971a";
+const INSTALLER_SHA256 = "e50d601e1da040219dc226a361c36421ae80f198b09eb465db58c2ba5be3a08e";
 
 const releaseBtn = document.getElementById("installer-release-link");
-const extensionInstallerBtn = document.getElementById("extension-installer-link");
-const extensionRbzBtn = document.getElementById("extension-rbz-link");
 const statusLine = document.getElementById("release-status");
 const copyBtn = document.getElementById("copy-sha256");
 
@@ -33,17 +27,11 @@ const wireReleaseButton = (btn, asset, configuredLabel) => {
   }
 };
 
-wireReleaseButton(releaseBtn, INSTALLER_ASSET, "Download Studio installer");
-wireReleaseButton(extensionInstallerBtn, EXTENSION_INSTALLER_ASSET, "Download SketchUp installer");
-wireReleaseButton(extensionRbzBtn, EXTENSION_ASSET, "Download manual .rbz");
+wireReleaseButton(releaseBtn, INSTALLER_ASSET, "Download Windows installer");
 
 if (copyBtn) {
   const defaultLabel = copyBtn.textContent;
-  const checksumText = [
-    `${INSTALLER_SHA256}  ${INSTALLER_ASSET}`,
-    `${EXTENSION_INSTALLER_SHA256}  ${EXTENSION_INSTALLER_ASSET}`,
-    `${EXTENSION_SHA256}  ${EXTENSION_ASSET}`,
-  ].join("\n");
+  const checksumText = `${INSTALLER_SHA256}  ${INSTALLER_ASSET}`;
 
   copyBtn.addEventListener("click", async () => {
     let copied = false;
@@ -61,10 +49,10 @@ if (copyBtn) {
       try { copied = document.execCommand("copy"); } catch {}
       area.remove();
     }
-    copyBtn.textContent = copied ? "Copied all 3 SHA-256 checksums" : "Copy failed";
+    copyBtn.textContent = copied ? "Copied SHA-256 checksum" : "Copy failed";
     if (statusLine && copied) {
       statusLine.hidden = false;
-      statusLine.textContent = `Studio: ${INSTALLER_SHA256.slice(0, 12)}... | SketchUp Setup: ${EXTENSION_INSTALLER_SHA256.slice(0, 12)}... | RBZ: ${EXTENSION_SHA256.slice(0, 12)}...`;
+      statusLine.textContent = `SHA-256: ${INSTALLER_SHA256.slice(0, 12)}...${INSTALLER_SHA256.slice(-8)}`;
     }
     window.setTimeout(() => { copyBtn.textContent = defaultLabel; }, 2200);
   });
