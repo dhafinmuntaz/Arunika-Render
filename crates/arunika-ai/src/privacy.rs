@@ -75,14 +75,15 @@ impl PrivacySanitizer {
         if p.is_empty() {
             return None;
         }
-        let file_name = std::path::Path::new(p)
-            .file_name()
-            .and_then(|n| n.to_str())
+        let file_name = p
+            .rsplit(['/', '\\'])
+            .find(|seg| !seg.is_empty())
             .unwrap_or("asset");
         if self.mask_names {
-            let ext = std::path::Path::new(file_name)
-                .extension()
-                .and_then(|e| e.to_str())
+            let ext = file_name
+                .rsplit_once('.')
+                .map(|(_, e)| e)
+                .filter(|e| !e.is_empty())
                 .unwrap_or("tex");
             Some(format!("masked_asset.{ext}"))
         } else {

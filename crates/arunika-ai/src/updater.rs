@@ -779,14 +779,25 @@ mod tests {
 
         let best = parse_latest_release(json).unwrap().unwrap();
         assert_eq!(best.version, "0.3.1");
-        assert_eq!(
-            best.installer_url.as_deref(),
-            Some("https://example.com/Arunika-Render-0.3.1-Setup.exe")
-        );
-        assert_eq!(
-            best.extension_installer_url.as_deref(),
-            Some("https://example.com/ArunikaLiveSync-SketchUp-Setup-0.3.1.exe")
-        );
+        #[cfg(not(target_os = "linux"))]
+        {
+            assert_eq!(
+                best.installer_url.as_deref(),
+                Some("https://example.com/Arunika-Render-0.3.1-Setup.exe")
+            );
+            assert_eq!(
+                best.extension_installer_url.as_deref(),
+                Some("https://example.com/ArunikaLiveSync-SketchUp-Setup-0.3.1.exe")
+            );
+        }
+        #[cfg(target_os = "linux")]
+        {
+            assert_eq!(
+                best.installer_url.as_deref(),
+                Some("https://github.com/dhafinmuntaz/Arunika-Render/releases/tag/v0.3.1")
+            );
+            assert_eq!(best.extension_installer_url.as_deref(), None);
+        }
         assert_eq!(
             best.extension_rbz_url.as_deref(),
             Some("https://example.com/ArunikaLiveSync.rbz")

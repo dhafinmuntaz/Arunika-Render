@@ -90,7 +90,7 @@ mod tests {
 
     #[test]
     fn autosave_target_path_uses_sidecar_next_to_model() {
-        let p = autosave_target_path(Path::new("C:\\Models\\villa.skp"));
+        let p = autosave_target_path(Path::new("C:/Models/villa.skp"));
         assert_eq!(p.file_name().unwrap().to_str().unwrap(), "villa.autosave.anka");
         let empty = autosave_target_path(Path::new(""));
         assert_eq!(empty.file_name().unwrap().to_str().unwrap(), "autosave.anka");

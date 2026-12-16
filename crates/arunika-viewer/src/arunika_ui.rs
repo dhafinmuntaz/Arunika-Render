@@ -18982,8 +18982,8 @@ mod tests {
     #[test]
     fn titlebar_project_status_handles_saved_unsaved_and_empty() {
         let (t1, l1, ok1, _) = titlebar_project_status(
-            Some(std::path::Path::new("C:\\Work\\Villa_A.anka")),
-            std::path::Path::new("C:\\Work\\JS - SMB 1 R1.skp"),
+            Some(std::path::Path::new("C:/Work/Villa_A.anka")),
+            std::path::Path::new("C:/Work/JS - SMB 1 R1.skp"),
             "",
         );
         assert_eq!(t1, "Villa_A");
