@@ -3,9 +3,9 @@ const RELEASE_TAG = "v0.4.0-alpha";
 const INSTALLER_ASSET = "ArunikaRender-Setup-0.4.0-alpha.exe";
 const INSTALLER_SHA256 = "e50d601e1da040219dc226a361c36421ae80f198b09eb465db58c2ba5be3a08e";
 const LINUX_INSTALLER_ASSET = "ArunikaRender-Linux-x86_64-0.4.0-alpha.run";
-const LINUX_INSTALLER_SHA256 = "b71f29ad82cd9e187712668235a25013634a30fe2a0942030e5a5c1c9901c381";
+const LINUX_INSTALLER_SHA256 = "f3c70cd360eb721c1fd6f5bac1139ae44b5d2c64ac2a768252dd69d5cf722c0c";
 const EXTENSION_ASSET = "ArunikaLiveSync.rbz";
-const EXTENSION_SHA256 = "c543a63650ca8b82d5ce0f7e9c708d73c9f4e4734206ac8e99dc272fcd59f114";
+const EXTENSION_SHA256 = "50d7291bf7b1a0e7d054ae65d7deddda3f4bb081a4ec891c9ed55333904cb645";
 
 const releaseBtn = document.getElementById("installer-release-link");
 const linuxBtn = document.getElementById("linux-installer-link");

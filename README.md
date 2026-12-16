@@ -12,7 +12,7 @@ Latest Release: **v0.4.0-alpha** (SketchUp Live Sync **v1.3.0**)
 | Package | Purpose | Size | Download |
 | --- | --- | --- | --- |
 | **Arunika Studio Windows Installer** | Full Windows 10/11 studio app (`arunika-viewer.exe`, GPU SAH Path Tracer + OIDN 2.x denoiser, assets) **plus bundled 1-click SketchUp 2020–latest Live Sync extension** | 66.0 MB | [ArunikaRender-Setup-0.4.0-alpha.exe](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Setup-0.4.0-alpha.exe) |
-| **Arunika Render Linux x86_64 Installer** | Native Rust Linux x86_64 studio app + bundled Intel OIDN 2.5.1 runtime (`chmod +x ... && ./ArunikaRender-Linux-x86_64-0.4.0-alpha.run`) | 92.3 MB | [ArunikaRender-Linux-x86_64-0.4.0-alpha.run](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Linux-x86_64-0.4.0-alpha.run) |
+| **Arunika Render Linux x86_64 Installer** | Native Rust Linux x86_64 studio app (Ubuntu 22.04+ / GLIBC 2.35+) + bundled Intel OIDN 2.5.1 runtime (`chmod +x ... && ./ArunikaRender-Linux-x86_64-0.4.0-alpha.run`) | 88.8 MB | [ArunikaRender-Linux-x86_64-0.4.0-alpha.run](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Linux-x86_64-0.4.0-alpha.run) |
 | **SketchUp Live Sync Extension (`.rbz`)** | Standalone SketchUp 2020–latest plugin with **Wine <-> Linux** texture & launcher support (install via **Extensions → Extension Manager**) | 198 KB | [ArunikaLiveSync.rbz](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaLiveSync.rbz) |
 
 ---
@@ -34,8 +34,8 @@ Latest Release: **v0.4.0-alpha** (SketchUp Live Sync **v1.3.0**)
 | File | SHA-256 |
 | --- | --- |
 | `ArunikaRender-Setup-0.4.0-alpha.exe` | `e50d601e1da040219dc226a361c36421ae80f198b09eb465db58c2ba5be3a08e` |
-| `ArunikaRender-Linux-x86_64-0.4.0-alpha.run` | `b71f29ad82cd9e187712668235a25013634a30fe2a0942030e5a5c1c9901c381` |
-| `ArunikaLiveSync.rbz` | `c543a63650ca8b82d5ce0f7e9c708d73c9f4e4734206ac8e99dc272fcd59f114` |
+| `ArunikaRender-Linux-x86_64-0.4.0-alpha.run` | `f3c70cd360eb721c1fd6f5bac1139ae44b5d2c64ac2a768252dd69d5cf722c0c` |
+| `ArunikaLiveSync.rbz` | `50d7291bf7b1a0e7d054ae65d7deddda3f4bb081a4ec891c9ed55333904cb645` |
 
 ---
 
