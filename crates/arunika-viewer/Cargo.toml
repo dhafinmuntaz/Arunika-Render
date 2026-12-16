@@ -1,0 +1,60 @@
+[package]
+name = "arunika-viewer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "arunika-viewer"
+path = "src/main.rs"
+
+[dependencies]
+arunika-core.workspace = true
+arunika-import.workspace = true
+arunika-pathtracer.workspace = true
+arunika-ai.workspace = true
+glam.workspace = true
+bevy.workspace = true
+bevy_egui.workspace = true
+rfd.workspace = true
+clap.workspace = true
+# Direct decode of embedded PNG/JPEG + manual mip chains (bevy_image's
+# Image::from_buffer makes mip_level_count: 1, so tiled textures shimmer
+# at distance). Same version bevy_image already pulls in.
+# Fitur "hdr": decode file .hdr untuk SkyMode HDRI.
+image = { version = "0.25", features = ["hdr", "exr"] }
+# Format proyek .arunika (JSON): model + pengaturan tampilan.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Watermark teks (update 24): rasterisasi glyph langsung dengan
+# ab_glyph — sudah ada di Cargo.lock (0.2.32, dipakai Bevy) dan
+# .crate-nya ter-cache lokal, jadi tidak perlu unduhan baru.
+# Sengaja TIDAK memakai imageproc (belum ter-cache).
+ab_glyph = "0.2"
+# Denoise hasil render (update 22): Intel OpenImageDenoise, fitur
+# `bundled` mengunduh paket biner resmi saat build pertama (cache di
+# folder crate). Opsional di balik fitur `denoise` (default nyala)
+# supaya build tetap jalan bila unduhan OIDN tidak bisa dilakukan
+# (`cargo build --no-default-features`).
+# VENDOR: crate `oidn` 2.5.1 dari crates.io DIPAKET TANPA folder
+# `oidn_hashes/` sehingga fitur `bundled`-nya tidak bisa compile
+# (`include_str!` gagal) — salinan di `vendor/oidn/` adalah isi
+# .crate yang sama + `oidn_hashes/` dari tag 2.5.1 repo
+# github.com/Twinklebear/oidn-rs. Jangan hapus folder itu.
+# Paket biner OIDN yang diunduh build script (`oidn-2.5.1.*`)
+# TIDAK ikut terkirim — lihat perintah tar di ROADMAP.
+oidn = { path = "../../vendor/oidn", features = ["bundled"], default-features = false, optional = true }
+# Icon window runtime (update 29 item 4): `winit::window::Icon`
+# — Bevy 0.20 tidak punya field icon di `Window`, dan
+# `bevy_winit` hanya re-export `EventLoopProxy`/`WinitCustomCursor`/
+# `CustomCursorSource` (bukan `Icon`), jadi butuh dep langsung.
+# Versi sama yang dipakai bevy_winit (0.30.13 di Cargo.lock).
+winit = "0.30"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Graphics_Dxgi", "Win32_System_Threading", "Win32_Foundation"] }
+
+[features]
+default = ["denoise"]
+denoise = ["dep:oidn"]

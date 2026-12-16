@@ -1,0 +1,55 @@
+[package]
+name = "oidn"
+version = "2.5.1"
+edition = "2024"
+authors = ["Will Usher <will@willusher.io>", "hill <hill@hilll.dev>"]
+build = "build.rs"
+homepage = "https://github.com/Twinklebear/oidn-rs"
+documentation = "https://docs.rs/oidn"
+repository = "https://github.com/Twinklebear/oidn-rs"
+readme = "README.md"
+license = "MIT"
+description = "A wrapper for the Intel OpenImageDenoise image denoising library."
+keywords = ["openimagedenoise", "denoise", "denoising"]
+include = [
+    "/Cargo.toml",
+    "/LICENSE.md",
+    "/README.md",
+    "/build.rs",
+    "/shared/helper.rs",
+    "/src/**",
+    "/tests/**",
+    "/examples/*.rs",
+]
+links = "OpenImageDenoise"
+
+[workspace]
+members = [".", "xtask", "interop-tests"]
+default-members = ["."]
+resolver = "3"
+
+[features]
+default = ["pkg-config"]
+bundled = ["ureq", "sha2", "flate2", "tar", "zip"]
+
+[dependencies]
+bitflags = "2.12"
+num_enum = "0.7.6"
+
+[build-dependencies]
+ureq = { version = "3.3", optional = true }
+sha2 = { version = "0.11", optional = true }
+flate2 = { version = "1.1", optional = true }
+tar = { version = "0.4", optional = true }
+zip = { version = "8.6", default-features = false, features = [
+    "deflate",
+], optional = true }
+pkg-config = { version = "0.3.33", optional = true }
+
+[dev-dependencies]
+rand = "0.10.1"
+image = "0.25.10"
+exr = "1.74.0"
+docopt = "1.1.1"
+rayon = "1.12.0"
+serde = { version = "1.0.228", features = ["derive"] }

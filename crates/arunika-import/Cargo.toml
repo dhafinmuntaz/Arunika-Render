@@ -1,0 +1,11 @@
+[package]
+name = "arunika-import"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+arunika-core.workspace = true
+glam.workspace = true
+skpwright.workspace = true

@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/arunika-core",
+    "crates/arunika-import",
+    "crates/arunika-pathtracer",
+    "crates/arunika-cli",
+    "crates/arunika-viewer",
+    "crates/arunika-ai",
+    "crates/arunika-skp-bridge",
+]
+
+[workspace.package]
+version = "0.4.0-alpha"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Dhafin Muntaz"]
+
+[workspace.dependencies]
+glam = "0.30"
+rayon = "1.10"
+rand = "0.9"
+image = "0.25"
+clap = { version = "4.5", features = ["derive"] }
+bevy = { version = "0.20", features = ["jpeg", "area_light_luts", "bluenoise_texture", "experimental_pbr_pcss"] }
+bevy_egui = "0.43"
+rfd = "0.15"
+skpwright = "0.6"
+arunika-core = { path = "crates/arunika-core" }
+arunika-import = { path = "crates/arunika-import" }
+arunika-pathtracer = { path = "crates/arunika-pathtracer" }
+arunika-ai = { path = "crates/arunika-ai" }
+
+[profile.release]
+opt-level = 3
+strip = "symbols"
+debug = false
+panic = "abort"

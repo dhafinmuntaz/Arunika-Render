@@ -1,0 +1,13 @@
+[package]
+name = "arunika-skp-bridge"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+name = "arunika_skp_bridge"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = "1"

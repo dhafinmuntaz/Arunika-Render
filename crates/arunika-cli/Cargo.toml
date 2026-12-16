@@ -1,0 +1,18 @@
+[package]
+name = "arunika-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "arunika"
+path = "src/main.rs"
+
+[dependencies]
+arunika-core.workspace = true
+arunika-import.workspace = true
+arunika-pathtracer.workspace = true
+glam.workspace = true
+clap.workspace = true
+image.workspace = true

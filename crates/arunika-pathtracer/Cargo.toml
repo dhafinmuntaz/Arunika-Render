@@ -1,0 +1,20 @@
+[package]
+name = "arunika-pathtracer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+default = ["gpu"]
+gpu = ["dep:wgpu", "dep:bytemuck", "dep:pollster"]
+
+[dependencies]
+arunika-core.workspace = true
+glam.workspace = true
+rayon.workspace = true
+rand.workspace = true
+image.workspace = true
+wgpu = { version = "30", optional = true }
+bytemuck = { version = "1", features = ["derive"], optional = true }
+pollster = { version = "0.4", optional = true }
