@@ -3100,8 +3100,9 @@ fn main() {
                     // Borderless (spec v0.3-monochrome): titlebar drawn
                     // itself in `menu_bar` (logo, menu, window controls)
                     // + drag-move + double-click maximize + resize edge
-                    // right (the `window_edge_resize` system).
-                    decorations: false,
+                    // right (the `window_edge_resize` system). Linux tiling
+                    // WMs / Wayland compositors can opt into native decorations.
+                    decorations: std::env::var("ARUNIKA_DECORATIONS").as_deref() == Ok("1"),
                     resize_constraints: WindowResizeConstraints {
                         min_width: 420.0,
                         min_height: 520.0,

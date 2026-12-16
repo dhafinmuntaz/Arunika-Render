@@ -374,8 +374,13 @@ pub(crate) fn sync_ai_director(
                         ai.config.use_bearer_oauth = false;
                         ai.save_config_now();
                     }
+                    let vault_label = if cfg!(windows) {
+                        "Windows Credential Manager"
+                    } else {
+                        "local secure vault"
+                    };
                     ai.test_status = Some(format!(
-                        "Saved {} key to Windows Credential Manager.",
+                        "Saved {} key to {vault_label}.",
                         pid.spec().short_badge
                     ));
                     ai.scan_models_req = true;

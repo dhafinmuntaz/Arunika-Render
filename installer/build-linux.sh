@@ -61,9 +61,32 @@ for lib in "$REPO_ROOT"/target/release/libOpenImageDenoise*.so* "$REPO_ROOT"/tar
   cp -a "$lib" "$PKG_DIR/"
   OIDN_COUNT=$((OIDN_COUNT + 1))
 done
+
+# Deduplicate copied SONAME/dev symlinks (where cargo/oidn copied identical regular files) back into relative symlinks
+declare -A CANONICAL_BY_HASH=()
+for f in "$PKG_DIR"/lib*.so*; do
+  [[ -f "$f" && ! -L "$f" ]] || continue
+  base="$(basename "$f")"
+  h="$(sha256sum "$f" | awk '{print $1}')"
+  prev="${CANONICAL_BY_HASH[$h]:-}"
+  if [[ -z "$prev" || ${#base} -gt ${#prev} ]]; then
+    CANONICAL_BY_HASH[$h]="$base"
+  fi
+done
+DEDUP_COUNT=0
+for f in "$PKG_DIR"/lib*.so*; do
+  [[ -f "$f" && ! -L "$f" ]] || continue
+  base="$(basename "$f")"
+  h="$(sha256sum "$f" | awk '{print $1}')"
+  target="${CANONICAL_BY_HASH[$h]}"
+  if [[ "$base" != "$target" ]]; then
+    ln -sfn "$target" "$f"
+    DEDUP_COUNT=$((DEDUP_COUNT + 1))
+  fi
+done
 shopt -u nullglob
 
-echo "[Arunika Linux] Bundled $OIDN_COUNT OIDN/TBB shared library entries."
+echo "[Arunika Linux] Bundled $OIDN_COUNT OIDN/TBB shared library entries ($DEDUP_COUNT deduplicated to symlinks)."
 if [[ "$OIDN_COUNT" -eq 0 ]]; then
   echo "[Arunika Linux] WARNING: No OIDN .so libraries found in target/release; denoising may require system OIDN." >&2
 fi
@@ -73,14 +96,19 @@ Arunika Render v${VERSION} (Linux x86_64)
 =========================================
 
 Launch:
-  arunika-render        (or arunika-viewer)
+  arunika-render        (recommended launcher wrapper)
+  arunika-viewer        (direct ELF binary)
+
+Troubleshooting display/GPU backends on Linux:
+  WINIT_UNIX_BACKEND=x11 arunika-render     # Force X11/XWayland if Wayland fails
+  ARUNIKA_DECORATIONS=1 arunika-render      # Enable native window titlebar
 
 Using Live Sync with SketchUp running under Wine:
   1. Download ArunikaLiveSync.rbz from the same GitHub Release.
   2. Open SketchUp (Wine), go to Extensions -> Extension Manager -> Install Extension,
      and choose ArunikaLiveSync.rbz.
   3. Launch native Linux 'arunika-render' first (recommended), or click
-     'Start Live Sync' inside SketchUp (the extension will look for arunika-viewer
+     'Start Live Sync' inside SketchUp (the extension will look for arunika-render
      and connect over 127.0.0.1:47821).
   4. Textures exported by Wine SketchUp are written to Z:/tmp/arunika_live_sync_tex
      (/tmp/arunika_live_sync_tex on Linux) so native Arunika loads them directly.
@@ -91,7 +119,7 @@ Uninstall:
 EOF
 
 PAYLOAD_TAR="$WORK_DIR/payload.tar.gz"
-tar -C "$WORK_DIR" -czf "$PAYLOAD_TAR" "arunika-render"
+GZIP=-9 tar -C "$WORK_DIR" -czf "$PAYLOAD_TAR" "arunika-render"
 
 OUT_RUN="$REPO_ROOT/installer/ArunikaRender-Linux-x86_64-${VERSION}.run"
 
@@ -203,9 +231,68 @@ rm -rf "$PREFIX.old"
 cp -a "$TMP_EXTRACT/arunika-render/"* "$PREFIX/"
 chmod 0755 "$PREFIX/arunika-viewer"
 
+cat > "$PREFIX/arunika-render" <<'WRAPPER_EOF'
+#!/usr/bin/env bash
+set -uo pipefail
+
+SELF_PATH="${BASH_SOURCE[0]}"
+if command -v readlink >/dev/null 2>&1; then
+  RESOLVED="$(readlink -f "$SELF_PATH" 2>/dev/null || printf '%s' "$SELF_PATH")"
+else
+  RESOLVED="$SELF_PATH"
+fi
+APP_DIR="$(cd "$(dirname "$RESOLVED")" && pwd)"
+
+# Sanitize Wine / Lutris / Bottles / Steam runtime hooks when launched via Wine start.exe /unix
+# while preserving WINEPREFIX so live_sync.rs can translate C:\ paths.
+if [[ -n "${WINEPREFIX:-}" || -n "${WINELOADER:-}" || -n "${WINE:-}" ]]; then
+  unset LD_PRELOAD || true
+  if [[ -n "${LD_LIBRARY_PATH:-}" ]]; then
+    clean_ld=""
+    IFS=':' read -ra ld_parts <<< "$LD_LIBRARY_PATH"
+    for p in "${ld_parts[@]}"; do
+      [[ -z "$p" ]] && continue
+      case "$p" in
+        *wine*|*proton*|*lutris*|*bottles*|*steam-runtime*|*pressure-vessel*) continue ;;
+      esac
+      clean_ld="${clean_ld:+${clean_ld}:}${p}"
+    done
+    if [[ -n "$clean_ld" ]]; then
+      export LD_LIBRARY_PATH="$clean_ld"
+    else
+      unset LD_LIBRARY_PATH || true
+    fi
+  fi
+fi
+
+export LD_LIBRARY_PATH="${APP_DIR}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+
+"$APP_DIR/arunika-viewer" "$@"
+rc=$?
+
+is_info=0
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help|-V|--version) is_info=1 ;;
+  esac
+done
+
+if [[ $rc -ne 0 && $is_info -eq 0 ]]; then
+  echo "" >&2
+  echo "[Arunika] Viewer exited with status $rc." >&2
+  echo "[Arunika] Linux troubleshooting:" >&2
+  echo "  - Ensure Vulkan drivers (mesa-vulkan-drivers / nvidia-utils) & libgtk-3 are installed" >&2
+  echo "  - On Wayland compositors, try: WINIT_UNIX_BACKEND=x11 arunika-render" >&2
+  echo "  - For native titlebar on tiling WMs, try: ARUNIKA_DECORATIONS=1 arunika-render" >&2
+fi
+
+exit $rc
+WRAPPER_EOF
+chmod 0755 "$PREFIX/arunika-render"
+
 mkdir -p "$BIN_DIR"
 ln -sf "$PREFIX/arunika-viewer" "$BIN_DIR/arunika-viewer"
-ln -sf "$PREFIX/arunika-viewer" "$BIN_DIR/arunika-render"
+ln -sf "$PREFIX/arunika-render" "$BIN_DIR/arunika-render"
 
 if [[ -f "$PREFIX/arunika-render.svg" ]]; then
   mkdir -p "$SHARE_DIR/icons/hicolor/scalable/apps"
@@ -218,7 +305,8 @@ cat > "$SHARE_DIR/applications/arunika-render.desktop" <<DESKTOP_EOF
 Type=Application
 Name=Arunika Render
 Comment=Real-time architectural renderer for SketchUp
-Exec=${PREFIX}/arunika-viewer %F
+Exec=${PREFIX}/arunika-render %F
+Path=${PREFIX}
 Icon=arunika-render
 Terminal=false
 Categories=Graphics;3DGraphics;Architecture;
@@ -252,6 +340,7 @@ fi
 
 echo ""
 echo "[Arunika] Installation complete!"
+echo "  Launcher:    $PREFIX/arunika-render"
 echo "  Binary:      $PREFIX/arunika-viewer"
 echo "  Commands:    $BIN_DIR/arunika-render (and arunika-viewer)"
 echo "  Desktop app: $SHARE_DIR/applications/arunika-render.desktop"

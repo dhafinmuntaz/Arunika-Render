@@ -32,6 +32,25 @@ pub fn library_dir(s: &UiState) -> PathBuf {
             return parent.join("arunika-library");
         }
     }
+    #[cfg(unix)]
+    {
+        if let Ok(xdg) = std::env::var("XDG_DATA_HOME") {
+            let trimmed = xdg.trim();
+            if !trimmed.is_empty() {
+                return PathBuf::from(trimmed).join("arunika-render").join("library");
+            }
+        }
+        if let Ok(home) = std::env::var("HOME") {
+            let trimmed = home.trim();
+            if !trimmed.is_empty() {
+                return PathBuf::from(trimmed)
+                    .join(".local")
+                    .join("share")
+                    .join("arunika-render")
+                    .join("library");
+            }
+        }
+    }
     std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
@@ -186,5 +205,20 @@ mod tests {
         assert_eq!(list.len(), 1);
         assert_eq!(list[0].name, "Bagus");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn library_dir_respects_override_project_and_default_fallback() {
+        let mut s = UiState::default();
+        s.library_folder = Some(PathBuf::from("/tmp/custom-arunika-lib"));
+        s.project_path = Some(PathBuf::from("/tmp/proj/house.anka"));
+        assert_eq!(library_dir(&s), PathBuf::from("/tmp/custom-arunika-lib"));
+
+        s.library_folder = None;
+        assert_eq!(library_dir(&s), PathBuf::from("/tmp/proj/arunika-library"));
+
+        s.project_path = None;
+        let fallback = library_dir(&s);
+        assert!(!fallback.as_os_str().is_empty());
     }
 }

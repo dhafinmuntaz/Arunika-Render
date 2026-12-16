@@ -173,8 +173,13 @@ pub(crate) fn ai_director_ui(
                     .corner_radius(egui::CornerRadius::same(8))
                     .inner_margin(egui::Margin::same(8))
                     .show(ui, |ui| {
+                        let vault_notice = if cfg!(windows) {
+                            "Zero Arunika source code is ever sent. Keys stay in Windows Credential Manager."
+                        } else {
+                            "Zero Arunika source code is ever sent. Keys stay in local secure vault (~/.config/arunika-render/vault.json)."
+                        };
                         ui.label(
-                            egui::RichText::new("Zero Arunika source code is ever sent. Keys stay in Windows Credential Manager.")
+                            egui::RichText::new(vault_notice)
                                 .size(10.5)
                                 .color(p.text_dim),
                         );
@@ -549,7 +554,11 @@ pub(crate) fn ai_director_ui(
                                 egui::TextEdit::singleline(&mut ai.api_key_draft)
                                     .password(true)
                                     .hint_text(if has_secret {
-                                        "Saved in Credential Manager (paste new to replace)"
+                                        if cfg!(windows) {
+                                            "Saved in Credential Manager (paste new to replace)"
+                                        } else {
+                                            "Saved in local secure vault (paste new to replace)"
+                                        }
                                     } else if spec.auth_kind == AuthKind::OptionalApiKey {
                                         "Optional for local Ollama / LM Studio"
                                     } else {

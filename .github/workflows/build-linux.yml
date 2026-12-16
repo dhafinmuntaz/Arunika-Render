@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-linux-x86_64:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -17,7 +17,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential pkg-config cmake clang \
+            build-essential pkg-config cmake clang binutils \
             libasound2-dev libudev-dev \
             libx11-dev libxi-dev libxcursor-dev libxrandr-dev \
             libwayland-dev libxkbcommon-dev \
@@ -34,9 +34,9 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          key: ubuntu22-cargo-${{ hashFiles('Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-cargo-
+            ubuntu22-cargo-
 
       - name: Run unit tests (arunika-ai & arunika-viewer)
         run: cargo test --release -p arunika-ai -p arunika-viewer
@@ -46,20 +46,32 @@ jobs:
           chmod +x installer/build-linux.sh
           bash installer/build-linux.sh
 
-      - name: Smoke-test Linux installer & shared libraries
+      - name: Smoke-test Linux installer, symlinks, GLIBC <= 2.35, and Wine wrapper
         run: |
           chmod +x installer/ArunikaRender-Linux-x86_64-*.run
           bash installer/ArunikaRender-Linux-x86_64-*.run --prefix /tmp/arunika-smoke
           echo "=== Installed files ==="
           ls -la /tmp/arunika-smoke
+          if [[ ! -L /tmp/arunika-smoke/libOpenImageDenoise.so ]]; then
+            echo "ERROR: Expected libOpenImageDenoise.so symlink deduplication!"
+            exit 1
+          fi
           echo "=== Shared library check (ldd) ==="
           ldd /tmp/arunika-smoke/arunika-viewer
           if ldd /tmp/arunika-smoke/arunika-viewer | grep -q "not found"; then
             echo "ERROR: Missing shared libraries detected!"
             exit 1
           fi
-          echo "=== CLI help check ==="
-          /tmp/arunika-smoke/arunika-viewer --help
+          echo "=== GLIBC baseline check (must be <= 2.35) ==="
+          MAX_GLIBC="$(objdump -T /tmp/arunika-smoke/arunika-viewer | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sed 's/GLIBC_//' | sort -V | tail -n 1)"
+          echo "Max required GLIBC: ${MAX_GLIBC}"
+          if [[ -n "$MAX_GLIBC" ]]; then
+            awk -v v="$MAX_GLIBC" 'BEGIN { split(v, a, "."); if (a[1] > 2 || (a[1] == 2 && a[2] > 35)) exit 1 }'
+          fi
+          echo "=== Wrapper CLI & Wine env sanitization check ==="
+          /tmp/arunika-smoke/arunika-render --help
+          /tmp/arunika-smoke/arunika-render --version
+          WINEPREFIX=/tmp/fakewine LD_PRELOAD=/nonexistent.so LD_LIBRARY_PATH=/tmp/fake-wine/lib /tmp/arunika-smoke/arunika-render --help
 
       - name: Upload Linux installer artifact
         uses: actions/upload-artifact@v4

@@ -32,7 +32,11 @@ where
     F: FnOnce(&oidn::Device) -> Result<R, String>,
 {
     let cell = CACHED_OIDN_DEVICE.get_or_init(|| {
-        Mutex::new(oidn::Device::new().map_err(|e| format!("OIDN device: {e:?}")))
+        Mutex::new(
+            oidn::Device::new()
+                .or_else(|_| oidn::Device::cpu())
+                .map_err(|e| format!("OIDN device: {e:?}")),
+        )
     });
     let guard = cell
         .lock()
