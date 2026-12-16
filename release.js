@@ -2,8 +2,14 @@ const RELEASE_REPO = "dhafinmuntaz/Arunika-Render";
 const RELEASE_TAG = "v0.4.0-alpha";
 const INSTALLER_ASSET = "ArunikaRender-Setup-0.4.0-alpha.exe";
 const INSTALLER_SHA256 = "e50d601e1da040219dc226a361c36421ae80f198b09eb465db58c2ba5be3a08e";
+const LINUX_INSTALLER_ASSET = "ArunikaRender-Linux-x86_64-0.4.0-alpha.run";
+const LINUX_INSTALLER_SHA256 = "b71f29ad82cd9e187712668235a25013634a30fe2a0942030e5a5c1c9901c381";
+const EXTENSION_ASSET = "ArunikaLiveSync.rbz";
+const EXTENSION_SHA256 = "c543a63650ca8b82d5ce0f7e9c708d73c9f4e4734206ac8e99dc272fcd59f114";
 
 const releaseBtn = document.getElementById("installer-release-link");
+const linuxBtn = document.getElementById("linux-installer-link");
+const extBtn = document.getElementById("extension-rbz-link");
 const statusLine = document.getElementById("release-status");
 const copyBtn = document.getElementById("copy-sha256");
 
@@ -28,10 +34,16 @@ const wireReleaseButton = (btn, asset, configuredLabel) => {
 };
 
 wireReleaseButton(releaseBtn, INSTALLER_ASSET, "Download Windows installer");
+wireReleaseButton(linuxBtn, LINUX_INSTALLER_ASSET, "Download Linux installer (.run)");
+wireReleaseButton(extBtn, EXTENSION_ASSET, "SketchUp Extension (.rbz)");
 
 if (copyBtn) {
   const defaultLabel = copyBtn.textContent;
-  const checksumText = `${INSTALLER_SHA256}  ${INSTALLER_ASSET}`;
+  const checksumText = [
+    `${INSTALLER_SHA256}  ${INSTALLER_ASSET}`,
+    `${LINUX_INSTALLER_SHA256}  ${LINUX_INSTALLER_ASSET}`,
+    `${EXTENSION_SHA256}  ${EXTENSION_ASSET}`
+  ].join("\n");
 
   copyBtn.addEventListener("click", async () => {
     let copied = false;
@@ -49,10 +61,10 @@ if (copyBtn) {
       try { copied = document.execCommand("copy"); } catch {}
       area.remove();
     }
-    copyBtn.textContent = copied ? "Copied SHA-256 checksum" : "Copy failed";
+    copyBtn.textContent = copied ? "Copied all SHA-256 checksums" : "Copy failed";
     if (statusLine && copied) {
       statusLine.hidden = false;
-      statusLine.textContent = `SHA-256: ${INSTALLER_SHA256.slice(0, 12)}...${INSTALLER_SHA256.slice(-8)}`;
+      statusLine.textContent = `Windows: ${INSTALLER_SHA256.slice(0, 10)}... | Linux: ${LINUX_INSTALLER_SHA256.slice(0, 10)}... | RBZ: ${EXTENSION_SHA256.slice(0, 10)}...`;
     }
     window.setTimeout(() => { copyBtn.textContent = defaultLabel; }, 2200);
   });

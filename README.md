@@ -12,11 +12,14 @@ Latest Release: **v0.4.0-alpha** (SketchUp Live Sync **v1.3.0**)
 | Package | Purpose | Size | Download |
 | --- | --- | --- | --- |
 | **Arunika Studio Windows Installer** | Full Windows 10/11 studio app (`arunika-viewer.exe`, GPU SAH Path Tracer + OIDN 2.x denoiser, assets) **plus bundled 1-click SketchUp 2020–latest Live Sync extension** | 66.0 MB | [ArunikaRender-Setup-0.4.0-alpha.exe](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Setup-0.4.0-alpha.exe) |
+| **Arunika Render Linux x86_64 Installer** | Native Rust Linux x86_64 studio app + bundled Intel OIDN 2.5.1 runtime (`chmod +x ... && ./ArunikaRender-Linux-x86_64-0.4.0-alpha.run`) | 92.3 MB | [ArunikaRender-Linux-x86_64-0.4.0-alpha.run](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Linux-x86_64-0.4.0-alpha.run) |
+| **SketchUp Live Sync Extension (`.rbz`)** | Standalone SketchUp 2020–latest plugin with **Wine <-> Linux** texture & launcher support (install via **Extensions → Extension Manager**) | 198 KB | [ArunikaLiveSync.rbz](https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaLiveSync.rbz) |
 
 ---
 
 ## What's New in v0.4.0-alpha (Ext 1.3.0)
 
+- **Native Linux x86_64 + Wine SketchUp Support:** Native Rust Linux installer (`ArunikaRender-Linux-x86_64-0.4.0-alpha.run`) with bundled OIDN 2.5.1 libraries, XDG config/vault paths, automatic `Z:/tmp` & Wine drive-path translation in Live Sync, and a Wine-ready `ArunikaLiveSync.rbz` extension for SketchUp under Wine.
 - **Lean & Instant Real-Time Architecture:** Stripped legacy entourage bloat and terrain hills, eliminated idle redraw churn with on-demand event rendering (`reactive_low_power`), and upgraded mouse picking, brush placement, and auto-focus rays to a 12-bin **BVH** (`mesh_bvh`) for crisp, zero-lag responsiveness.
 - **Physically Calibrated Daylight, Interior Lights & AgX Punchy Look:** Unified `EV100` sky, sun, emissive nits, and interior artificial light luminance with realistic inverse-square falloff and **AgX Punchy** tone mapping so indoor/outdoor ratios feel natural without manual slider fighting.
 - **Dot-Free Cone-Filtered SSR & Complete PBR Map Pipeline:** Custom `arunika_ssr.wesl` cone-traced Vogel-disc SSR with sky/matte GPU early-out eliminates salt-and-pepper specular dots on low-roughness & metallic surfaces, paired with 6-mip **GGX PMREM** spherical-harmonics IBL, OpenGL tangent handedness (`+Y`/`-dP/dv`), and non-destructive Normal strength (`0–2`), DX Flip-Y, Invert Roughness, Invert Depth, and 20×20 Inspector map thumbnails.
@@ -31,10 +34,22 @@ Latest Release: **v0.4.0-alpha** (SketchUp Live Sync **v1.3.0**)
 | File | SHA-256 |
 | --- | --- |
 | `ArunikaRender-Setup-0.4.0-alpha.exe` | `e50d601e1da040219dc226a361c36421ae80f198b09eb465db58c2ba5be3a08e` |
+| `ArunikaRender-Linux-x86_64-0.4.0-alpha.run` | `b71f29ad82cd9e187712668235a25013634a30fe2a0942030e5a5c1c9901c381` |
+| `ArunikaLiveSync.rbz` | `c543a63650ca8b82d5ce0f7e9c708d73c9f4e4734206ac8e99dc272fcd59f114` |
 
 ---
 
 ## Quick Start
 
-1. Run **`ArunikaRender-Setup-0.4.0-alpha.exe`** — keep **"SketchUp Live Sync Extension"** checked during setup to install both Arunika Studio and the SketchUp 2020–latest plugin in one step (uncheck it if you want Studio only).
-2. Open your model in SketchUp → click **Extensions → Arunika Live Sync** (or the toolbar icon) and render live with **Live Sync**, **GPU Path Tracer**, **Auto-PBR**, **AI Director**, and **Batch Scene Queue**.
+### Windows
+1. Run **`ArunikaRender-Setup-0.4.0-alpha.exe`** — keep **"SketchUp Live Sync Extension"** checked during setup to install both Arunika Studio and the SketchUp 2020–latest plugin in one step.
+2. Open your model in SketchUp → click **Extensions → Arunika Live Sync**.
+
+### Linux + SketchUp under Wine
+1. Run the native Rust Linux installer:
+   ```bash
+   chmod +x ArunikaRender-Linux-x86_64-0.4.0-alpha.run
+   ./ArunikaRender-Linux-x86_64-0.4.0-alpha.run
+   ```
+2. Launch native `arunika-render` (or `arunika-viewer`).
+3. Inside SketchUp (running under Wine), go to **Extensions → Extension Manager → Install Extension** and select **`ArunikaLiveSync.rbz`**. Then click **Start Live Sync** (connects over `127.0.0.1:47821`, sharing exported textures via `/tmp/arunika_live_sync_tex`).

@@ -260,8 +260,8 @@ html[data-buttons="pill"] .btn--secondary:hover {
             </div>
             <a class="menu-card span-3 start-10" href="#download">
               <div class="panel"><img class="frame__img" src="media/demo_daylight_960.webp" alt="Daylight render inside Arunika studio" width="960" height="540" loading="lazy"></div>
-              <span class="t-card">Windows release v0.4.0-alpha</span>
-              <span class="t-small muted">Windows installer plus standalone SketchUp 2020+ extension</span>
+              <span class="t-card">Release v0.4.0-alpha</span>
+              <span class="t-small muted">Windows & Linux x86_64 installers plus SketchUp 2020+ extension</span>
             </a>
           </div>
         </div>
@@ -497,43 +497,46 @@ html[data-buttons="pill"] .btn--secondary:hover {
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <div class="section-head">
-            <h2 id="download-h">Install Arunika Render on Windows</h2>
-            <p>One Windows setup wizard installs Arunika Studio and optionally adds the SketchUp 2020–latest Live Sync extension automatically.</p>
+            <h2 id="download-h">Install Arunika Render (Windows & Linux)</h2>
+            <p>Windows setup includes Arunika Studio + the SketchUp 2020–latest plugin in one wizard. On Linux, run the native x86_64 installer and add the dedicated <code>ArunikaLiveSync.rbz</code> extension inside SketchUp (Wine).</p>
           </div>
           <ul class="rows rows--spec">
             <li><span class="rows__name">Release</span><span class="rows__value">v0.4.0-alpha · GitHub Auto-Update</span></li>
             <li><span class="rows__name">License</span><span class="rows__value">MIT · Free for all ($0 forever)</span></li>
-            <li><span class="rows__name">Windows setup</span><span class="rows__value">All-in-one EXE · 66.0 MB</span></li>
-            <li><span class="rows__name">SketchUp Live Sync</span><span class="rows__value">Included (SketchUp 2020–latest · Ext 1.3.0)</span></li>
+            <li><span class="rows__name">Windows setup</span><span class="rows__value">All-in-one EXE · 66.0 MB (includes plugin)</span></li>
+            <li><span class="rows__name">Linux x86_64</span><span class="rows__value">Native Rust .run installer · 92.3 MB</span></li>
+            <li><span class="rows__name">SketchUp Extension</span><span class="rows__value">ArunikaLiveSync.rbz · 198 KB (Ext 1.3.0 · Wine ready)</span></li>
           </ul>
           <div class="btn-row">
             <a class="btn btn--primary" id="installer-release-link" href="https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Setup-0.4.0-alpha.exe" rel="noopener noreferrer">Download Windows installer</a>
+            <a class="btn btn--secondary" id="linux-installer-link" href="https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaRender-Linux-x86_64-0.4.0-alpha.run" rel="noopener noreferrer">Download Linux installer (.run)</a>
+            <a class="btn btn--secondary" id="extension-rbz-link" href="https://github.com/dhafinmuntaz/Arunika-Render/releases/download/v0.4.0-alpha/ArunikaLiveSync.rbz" rel="noopener noreferrer">SketchUp Extension (.rbz)</a>
             <button class="btn btn--secondary" type="button" id="copy-sha256">Copy SHA-256</button>
           </div>
           <p class="setup-note" id="release-status" hidden></p>
         </div>
         <div class="panel panel--pad span-6 start-7">
           <div class="ui ui-files" data-ui="files" data-reading="Verifying {n} of {total}" data-ui-still>
-            <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>All-in-one installer verified</span></div>
+            <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>Windows, Linux & RBZ verified</span></div>
             <ul class="ui-files__grid">
               <li class="ui-file is-done">
                 <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M12 8.5v7M9 12.5l3 3 3-3"/></svg></span>
-                <span class="ui-file__name">Studio Setup</span>
+                <span class="ui-file__name">Windows Setup</span>
                 <span class="ui-file__kind">66.0 MB EXE</span>
+                <span class="ui-file__bar"><i></i></span>
+                <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </li>
+              <li class="ui-file is-done">
+                <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m8 10 2.5 2L8 14M12 14h4"/></svg></span>
+                <span class="ui-file__name">Linux x86_64</span>
+                <span class="ui-file__kind">92.3 MB .run</span>
                 <span class="ui-file__bar"><i></i></span>
                 <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </li>
               <li class="ui-file is-done">
                 <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 7 4v8l-7 4-7-4V8z"/><path d="m5 8 7 4 7-4M12 12v8"/></svg></span>
                 <span class="ui-file__name">SketchUp Plugin</span>
-                <span class="ui-file__kind">Bundled 2020–latest</span>
-                <span class="ui-file__bar"><i></i></span>
-                <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </li>
-              <li class="ui-file is-done">
-                <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8.5v3.5l2.5 1.5"/></svg></span>
-                <span class="ui-file__name">GPU Path Tracer</span>
-                <span class="ui-file__kind">SAH BVH + OIDN 2.x</span>
+                <span class="ui-file__kind">198 KB RBZ (Wine/Win)</span>
                 <span class="ui-file__bar"><i></i></span>
                 <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </li>
@@ -560,8 +563,8 @@ html[data-buttons="pill"] .btn--secondary:hover {
           </div>
           <div class="faq">
             <div class="faq__item">
-              <h3>How do I install the SketchUp extension?</h3>
-              <p>It is bundled inside the main Arunika Render Windows installer. Keep "SketchUp Live Sync Extension" checked during setup to install both Arunika Studio and the SketchUp 2020–latest plugin automatically.</p>
+              <h3>How do I install the SketchUp extension (Windows or Linux + Wine)?</h3>
+              <p>On Windows, keep "SketchUp Live Sync Extension" checked inside the <code>.exe</code> installer. On Linux with SketchUp running under Wine, install the native Linux app via <code>ArunikaRender-Linux-x86_64-0.4.0-alpha.run</code> (<code>chmod +x ... &amp;&amp; ./ArunikaRender-Linux-x86_64-0.4.0-alpha.run</code>), then open SketchUp and install <code>ArunikaLiveSync.rbz</code> via <strong>Extensions → Extension Manager → Install Extension</strong>.</p>
             </div>
             <div class="faq__item">
               <h3>Can I run AI Render Director without paid credits?</h3>
@@ -620,7 +623,7 @@ html[data-buttons="pill"] .btn--secondary:hover {
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><img src="assets/arunika-logo.svg" alt="" width="24" height="24" loading="lazy">Arunika Render</a>
-          <p class="footer__lede">Architectural rendering for SketchUp on Windows.</p>
+          <p class="footer__lede">Architectural rendering for SketchUp on Windows & Linux.</p>
         </div>
         <div class="span-2 footer__col">
           <h3>Workflow</h3>
@@ -646,8 +649,8 @@ html[data-buttons="pill"] .btn--secondary:hover {
         <div class="span-2 footer__col">
           <h3>Download</h3>
           <ul>
-            <li><a href="#download">Windows installer</a></li>
-            <li><a href="#download">SHA-256 verification</a></li>
+            <li><a href="#download">Windows & Linux installers</a></li>
+            <li><a href="#download">SketchUp .rbz & SHA-256</a></li>
           </ul>
         </div>
       </div>
@@ -663,6 +666,6 @@ html[data-buttons="pill"] .btn--secondary:hover {
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
-<script type="module" src="release.js?v=0.4.0-r3"></script>
+<script type="module" src="release.js?v=0.4.0-r4"></script>
 </body>
 </html>
